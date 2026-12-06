@@ -1,0 +1,22 @@
+# 依赖/临时
+node_modules/
+package-lock.json
+package.json
+
+# 测试与样例产物（不要提交任何真实简历！）
+*.docx
+*.pdf
+sample*.docx
+test_*.js
+tg*.js
+gen*.js
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# 个人配置/密钥（防止手滑提交）
+.env
+*.key
+config.local.*

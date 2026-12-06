@@ -1,0 +1,157 @@
+/* ---------- BOSS 岗位洞察 侧边面板样式 ---------- */
+#boss-insight-panel {
+  --bi-primary: #00a6a7;
+  --bi-primary-d: #008a8b;
+  --bi-bg: #ffffff;
+  --bi-text: #1a1a1a;
+  --bi-sub: #6b7280;
+  --bi-border: #e6e8eb;
+  --bi-soft: #f6f8fa;
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  width: 380px;
+  max-height: calc(100vh - 96px);
+  background: var(--bi-bg);
+  border: 1px solid var(--bi-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: var(--bi-text);
+  overflow: hidden;
+  transition: width 0.18s ease;
+}
+#boss-insight-panel.bi-collapsed { width: 190px; }
+#boss-insight-panel.bi-collapsed .bi-tabs,
+#boss-insight-panel.bi-collapsed .bi-body,
+#boss-insight-panel.bi-collapsed .bi-foot { display: none; }
+
+#boss-insight-panel * { box-sizing: border-box; }
+
+.bi-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; background: linear-gradient(135deg, #00a6a7, #00c2b3); color: #fff;
+}
+.bi-title { font-weight: 600; font-size: 14px; }
+.bi-header-actions { display: flex; gap: 6px; align-items: center; }
+.bi-icon-btn {
+  background: rgba(255,255,255,0.18); border: none; color: #fff; cursor: pointer;
+  width: 26px; height: 26px; border-radius: 7px; font-size: 14px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.bi-icon-btn:hover { background: rgba(255,255,255,0.35); }
+
+.bi-tabs { display: flex; border-bottom: 1px solid var(--bi-border); background: var(--bi-soft); }
+.bi-tab {
+  flex: 1; border: none; background: transparent; padding: 10px 4px; cursor: pointer;
+  font-size: 12.5px; color: var(--bi-sub); border-bottom: 2px solid transparent; font-weight: 500;
+}
+.bi-tab.active { color: var(--bi-primary-d); border-bottom-color: var(--bi-primary); background: #fff; font-weight: 600; }
+
+.bi-body { padding: 12px; overflow-y: auto; flex: 1; }
+.bi-pane { animation: none; }
+.bi-body::-webkit-scrollbar { width: 7px; }
+.bi-body::-webkit-scrollbar-thumb { background: #cfd4da; border-radius: 4px; }
+
+.bi-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px; border-top: 1px solid var(--bi-border); background: var(--bi-soft);
+  font-size: 11.5px; color: var(--bi-sub);
+}
+.bi-score-chip { color: #fff; padding: 2px 9px; border-radius: 10px; font-weight: 600; }
+
+/* cards */
+.bi-card { background: #fff; border: 1px solid var(--bi-border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+.bi-card.warn { background: #fffbf0; border-color: #ffd591; }
+.bi-sect-title { font-weight: 600; font-size: 13px; margin-bottom: 7px; }
+.bi-muted { color: var(--bi-sub); font-size: 12px; line-height: 1.6; }
+.bi-note { color: #b45309; font-size: 11.5px; margin-top: 5px; }
+.bi-disclaimer { color: #9ca3af; font-size: 11px; line-height: 1.5; padding: 4px 2px 8px; }
+.bi-empty { color: var(--bi-sub); text-align: center; padding: 40px 16px; line-height: 1.8; }
+
+.bi-card ul { margin: 0; padding-left: 18px; }
+.bi-card li { margin: 4px 0; line-height: 1.6; font-size: 12.5px; }
+
+/* job header */
+.bi-jobtitle { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.bi-company { color: var(--bi-primary-d); font-weight: 500; margin: 4px 0 8px; }
+.bi-basicrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.bi-pill { background: var(--bi-soft); border: 1px solid var(--bi-border); border-radius: 6px; padding: 2px 8px; font-size: 12px; color: #374151; }
+.bi-pill.sal { background: #e6f7f7; border-color: #b7ecec; color: #00807f; font-weight: 600; }
+.bi-annual { font-size: 12px; color: var(--bi-sub); margin-top: 4px; }
+
+.bi-tagwrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.bi-tag { background: #eef2ff; color: #3730a3; border-radius: 6px; padding: 2px 8px; font-size: 12px; }
+.bi-tag.ok { background: #e7f8ef; color: #067647; }
+.bi-tag.miss { background: #fef3f2; color: #b42318; }
+
+.bi-kw { margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bi-kw-h { font-size: 12px; color: var(--bi-sub); width: 40px; flex-shrink: 0; }
+
+.bi-actions { margin: 4px 0 10px; }
+.bi-btn {
+  border: 1px solid var(--bi-border); background: #fff; color: var(--bi-text);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 500;
+}
+.bi-btn:hover { background: var(--bi-soft); }
+.bi-btn.primary { background: var(--bi-primary); color: #fff; border-color: var(--bi-primary); }
+.bi-btn.primary:hover { background: var(--bi-primary-d); }
+.bi-btn.small { padding: 5px 10px; font-size: 12px; }
+.bi-or { text-align: center; color: var(--bi-sub); font-size: 11.5px; margin: 10px 0; position: relative; }
+.bi-textarea {
+  width: 100%; border: 1px solid var(--bi-border); border-radius: 8px; padding: 8px 10px;
+  font-size: 12.5px; font-family: inherit; resize: vertical; line-height: 1.6;
+}
+
+.bi-loading { color: var(--bi-sub); text-align: center; padding: 14px; font-size: 12.5px; }
+.bi-links { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.bi-links a { color: var(--bi-primary-d); text-decoration: none; font-size: 12px; }
+.bi-links a:hover { text-decoration: underline; }
+
+/* match ring */
+.bi-overall { display: flex; align-items: center; gap: 14px; }
+.bi-ring {
+  width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+  background: conic-gradient(var(--col) calc(var(--val) * 1%), #eceff2 0);
+  display: flex; align-items: center; justify-content: center;
+}
+.bi-ring-inner { width: 60px; height: 60px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bi-ring-inner b { font-size: 20px; line-height: 1; }
+.bi-ring-inner span { font-size: 10px; color: var(--bi-sub); }
+.bi-overall-meta { font-size: 12px; line-height: 1.7; }
+
+.bi-bar { margin-top: 10px; }
+.bi-bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+.bi-bar-track { height: 7px; background: #eceff2; border-radius: 4px; overflow: hidden; }
+.bi-bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+.bi-bar-note { font-size: 11px; color: var(--bi-sub); margin-top: 3px; }
+
+.bi-tips { list-style: none; padding: 0; margin: 0; }
+.bi-tip { padding: 8px 0; border-bottom: 1px dashed var(--bi-border); line-height: 1.6; font-size: 12.5px; }
+.bi-tip:last-child { border-bottom: none; }
+.bi-tip-tag { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; background: #eef2ff; color: #3730a3; }
+.bi-tip.lvl-high .bi-tip-tag { background: #fef3f2; color: #b42318; }
+.bi-tip.lvl-mid .bi-tip-tag { background: #fff7e6; color: #b45309; }
+
+/* modal */
+.bi-modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 2147483001; display: flex; align-items: center; justify-content: center; }
+.bi-modal { background: #fff; border-radius: 14px; padding: 20px; width: 360px; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.bi-modal-h { font-weight: 700; font-size: 15px; margin-bottom: 14px; }
+.bi-field { display: block; margin-bottom: 12px; }
+.bi-field span { display: block; font-size: 12px; color: #444; margin-bottom: 4px; }
+.bi-field input { width: 100%; border: 1px solid var(--bi-border, #e6e8eb); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.bi-modal-tip { font-size: 11.5px; color: #6b7280; line-height: 1.6; margin: 6px 0 14px; }
+.bi-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.bi-divider { height: 1px; background: #eee; margin: 12px 0; }
+.bi-kvlist { display: flex; flex-direction: column; gap: 2px; }
+.bi-kv { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #f0f0f0; font-size: 12.5px; }
+.bi-kv:last-child { border-bottom: none; }
+.bi-kv .bi-k { flex: 0 0 92px; color: #6b7280; }
+.bi-kv .bi-v { flex: 1; color: #1a1a1a; word-break: break-all; line-height: 1.5; }
+.bi-intro { font-size: 12.5px; line-height: 1.7; color: #333; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+.bi-modal .bi-btn { border: 1px solid #e6e8eb; background: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+.bi-modal .bi-btn.primary { background: #00a6a7; color: #fff; border-color: #00a6a7; }

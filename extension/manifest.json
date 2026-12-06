@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS 岗位洞察 · 简历匹配助手",
+  "version": "1.0.0",
+  "description": "在 BOSS 直聘岗位页右侧显示公司情报、岗位总结，并基于简历做匹配分析与修改建议。",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "https://dashscope.aliyuncs.com/*",
+    "https://api.moonshot.cn/*",
+    "https://open.bigmodel.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BOSS 岗位洞察",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/job_detail/*"],
+      "js": ["lib/pdf.min.js", "lib/docx.umd.js", "engine.js", "content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/pdf.worker.min.js", "lib/docx.umd.js"],
+      "matches": ["https://www.zhipin.com/*"]
+    }
+  ]
+}
